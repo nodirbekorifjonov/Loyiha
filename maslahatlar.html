@@ -12,19 +12,19 @@
 <!-- ===== NAVBAR ===== -->
 <header class="navbar">
   <div class="nav-container">
-    <a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+    <a href="/"><div class="logo" data-i18n="logo">Raqamli Avlod Qizlari</div></a>
     <div class="lang-switch">
-      <button class="active">UZ</button>
-      <button>RU</button>
-      <button>EN</button>
+      <button data-lang="uz" class="active">UZ</button>
+      <button data-lang="ru">RU</button>
+      <button data-lang="en">EN</button>
     </div>
   </div>
 </header>
 
 <!-- ===== HERO ===== -->
 <section class="advice-hero">
-  <h1>💖 Qizlar uchun maslahat</h1>
-  <p>Hayotiy va ruhiy qo‘llab-quvvatlash</p>
+  <h1 data-i18n="card_maslahatlar_title">💖 Qizlar uchun maslahat</h1>
+  <p data-i18n="card_maslahatlar_desc">Hayotiy va ruhiy qo‘llab-quvvatlash</p>
 </section>
 
 <!-- ===== MAIN CONTENT ===== -->
@@ -113,6 +113,8 @@
   </div>
 </footer>
 
+</script>
+<script src="i18n.js"></script>
 <script src="maslahatlar.js"></script>
 </body>
 </html>

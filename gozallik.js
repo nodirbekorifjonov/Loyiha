@@ -153,12 +153,14 @@ function loadSkincare() {
     const card = document.createElement('div');
     card.className = 'recipe-card';
     card.onclick = () => showSkincareDetail(item.id);
+    const title = (window.i18n) ? (i18n.t(`gozallik.skincare.${item.id}.title`) || item.title) : item.title;
+    const time = (window.i18n) ? (i18n.t(`gozallik.skincare.${item.id}.time`) || item.time) : item.time;
 
     card.innerHTML = `
       <img src="${item.image}" class="recipe-card-image">
       <div class="recipe-card-content">
-        <h3>${item.title}</h3>
-        <span>⏱️ ${item.time}</span>
+        <h3>${title}</h3>
+        <span>⏱️ ${time}</span>
       </div>
     `;
     list.appendChild(card);
@@ -172,23 +174,25 @@ function showSkincareDetail(id) {
   hideAllSections();
   document.getElementById('skincareDetail').style.display = 'block';
 
-  skincareTitle.textContent = data.title;
+  skincareTitle.textContent = (window.i18n) ? (i18n.t(`gozallik.skincare.${data.id}.title`) || data.title) : data.title;
   skincareImage.src = data.image;
-  skincareTime.textContent = data.time;
-  skincareSkinType.textContent = data.skinType;
-  skincareCost.textContent = data.cost;
+  skincareTime.textContent = (window.i18n) ? (i18n.t(`gozallik.skincare.${data.id}.time`) || data.time) : data.time;
+  skincareSkinType.textContent = (window.i18n) ? (i18n.t(`gozallik.skincare.${data.id}.skinType`) || data.skinType) : data.skinType;
+  skincareCost.textContent = (window.i18n) ? (i18n.t(`gozallik.skincare.${data.id}.cost`) || data.cost) : data.cost;
 
   skincareProductsList.innerHTML = '';
-  data.products.forEach(p => {
+  data.products.forEach((p, idx) => {
     const li = document.createElement('li');
-    li.textContent = p;
+    const txt = (window.i18n) ? (i18n.t(`gozallik.skincare.${data.id}.products.${idx}`) || p) : p;
+    li.textContent = txt;
     skincareProductsList.appendChild(li);
   });
 
   skincareStepsList.innerHTML = '';
-  data.steps.forEach(s => {
+  data.steps.forEach((s, idx) => {
     const li = document.createElement('li');
-    li.textContent = s;
+    const txt = (window.i18n) ? (i18n.t(`gozallik.skincare.${data.id}.steps.${idx}`) || s) : s;
+    li.textContent = txt;
     skincareStepsList.appendChild(li);
   });
 }
@@ -201,8 +205,10 @@ function loadMakeup() {
     const card = document.createElement('div');
     card.className = 'tip-card';
     card.onclick = () => showMakeupDetail(item.id);
+    const title = (window.i18n) ? (i18n.t(`gozallik.makeup.${item.id}.title`) || item.title) : item.title;
+    const level = (window.i18n) ? (i18n.t(`gozallik.makeup.${item.id}.level`) || item.level) : item.level;
 
-    card.innerHTML = `<h3>${item.title}</h3><p>${item.level}</p>`;
+    card.innerHTML = `<h3>${title}</h3><p>${level}</p>`;
     list.appendChild(card);
   });
 }
@@ -214,23 +220,25 @@ function showMakeupDetail(id) {
   hideAllSections();
   document.getElementById('makeupDetail').style.display = 'block';
 
-  makeupTitle.textContent = data.title;
+  makeupTitle.textContent = (window.i18n) ? (i18n.t(`gozallik.makeup.${data.id}.title`) || data.title) : data.title;
   makeupImage.src = data.image;
-  makeupTime.textContent = data.time;
-  makeupOccasion.textContent = data.occasion;
-  makeupLevel.textContent = data.level;
+  makeupTime.textContent = (window.i18n) ? (i18n.t(`gozallik.makeup.${data.id}.time`) || data.time) : data.time;
+  makeupOccasion.textContent = (window.i18n) ? (i18n.t(`gozallik.makeup.${data.id}.occasion`) || data.occasion) : data.occasion;
+  makeupLevel.textContent = (window.i18n) ? (i18n.t(`gozallik.makeup.${data.id}.level`) || data.level) : data.level;
 
   makeupProductsList.innerHTML = '';
-  data.products.forEach(p => {
+  data.products.forEach((p, idx) => {
     const li = document.createElement('li');
-    li.textContent = p;
+    const txt = (window.i18n) ? (i18n.t(`gozallik.makeup.${data.id}.products.${idx}`) || p) : p;
+    li.textContent = txt;
     makeupProductsList.appendChild(li);
   });
 
   makeupStepsList.innerHTML = '';
-  data.steps.forEach(s => {
+  data.steps.forEach((s, idx) => {
     const li = document.createElement('li');
-    li.textContent = s;
+    const txt = (window.i18n) ? (i18n.t(`gozallik.makeup.${data.id}.steps.${idx}`) || s) : s;
+    li.textContent = txt;
     makeupStepsList.appendChild(li);
   });
 }
@@ -244,6 +252,9 @@ function loadHaircare() {
     card.className = 'video-card';
     card.onclick = () => showHaircareDetail(item.id);
 
+    const titleH = (window.i18n) ? (i18n.t(`gozallik.haircare.${item.id}.title`) || item.title) : item.title;
+    const timeH = (window.i18n) ? (i18n.t(`gozallik.haircare.${item.id}.time`) || item.time) : item.time;
+
     card.innerHTML = `
       <div class="video-thumbnail">
         <img src="${item.image}" alt="${item.title}">
@@ -251,9 +262,9 @@ function loadHaircare() {
       </div>
 
       <div class="video-card-content">
-        <h3 class="video-card-title">${item.title}</h3>
+        <h3 class="video-card-title">${titleH}</h3>
         <div class="video-card-duration">
-          ⏱️ ${item.time}
+          ⏱️ ${timeH}
         </div>
       </div>
     `;

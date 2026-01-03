@@ -40,15 +40,15 @@ function showSection(section) {
   if (section === 'life') {
     document.getElementById('lifeSection').style.display = 'block';
     listId = 'lifeList';
-    loadTips(lifeTips, listId);
+    loadTips(lifeTips, 'life', listId);
   } else if (section === 'mental') {
     document.getElementById('mentalSection').style.display = 'block';
     listId = 'mentalList';
-    loadTips(mentalTips, listId);
+    loadTips(mentalTips, 'mental', listId);
   } else if (section === 'support') {
     document.getElementById('supportSection').style.display = 'block';
     listId = 'supportList';
-    loadTips(supportTips, listId);
+    loadTips(supportTips, 'support', listId);
   }
 }
 
@@ -64,24 +64,44 @@ function goBack() {
 }
 
 // Load tips into container
-function loadTips(tipsArray, containerId) {
+function loadTips(tipsArray, sectionName, containerId) {
   const container = document.getElementById(containerId);
   container.innerHTML = ''; // old content ni tozalash
-  
+
   tipsArray.forEach((tip, index) => {
     const tipCard = document.createElement('div');
     tipCard.className = 'tip-card';
-    
+
+    const text = (window.i18n) ? (i18n.t(`maslahatlar.${sectionName}.${index}`) || tip) : tip;
+
     tipCard.innerHTML = `
       <div class="tip-number">${index + 1}</div>
-      <p>${tip}</p>
+      <p>${text}</p>
     `;
-    
+
     container.appendChild(tipCard);
   });
+}
+
+// Re-render currently visible section when language changes
+function refreshVisibleSection() {
+  if(!window.i18n || !i18n.getLang) return;
+  if (document.getElementById('lifeSection').style.display === 'block') {
+    loadTips(lifeTips, 'life', 'lifeList');
+  } else if (document.getElementById('mentalSection').style.display === 'block') {
+    loadTips(mentalTips, 'mental', 'mentalList');
+  } else if (document.getElementById('supportSection').style.display === 'block') {
+    loadTips(supportTips, 'support', 'supportList');
+  }
 }
 
 // ===== INITIALIZATION =====
 document.addEventListener('DOMContentLoaded', () => {
   console.log("Maslahatlar sahifasi ishga tushdi!");
+  // re-render tips when language changes
+  if(window.i18n && typeof i18n.onChange === 'function'){
+    i18n.onChange(() => {
+      refreshVisibleSection();
+    });
+  }
 });

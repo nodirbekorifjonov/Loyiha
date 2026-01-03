@@ -11,19 +11,19 @@
 <!-- ===== NAVBAR ===== -->
 <header class="navbar">
 <div class="nav-container">
-<a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+<a href="/"><div class="logo" data-i18n="logo">Raqamli Avlod Qizlari</div></a>
 <div class="lang-switch">
-<button class="active">UZ</button>
-<button>RU</button>
-<button>EN</button>
+<button data-lang="uz" class="active">UZ</button>
+<button data-lang="ru">RU</button>
+<button data-lang="en">EN</button>
 </div>
 </div>
 </header>
 
 <!-- ===== HERO ===== -->
 <section class="kitchen-hero">
-<h1>💄 Go'zallik Saloni</h1>
-<p>Chiroyli ko'rinish va parvarish sirlari</p>
+<h1 data-i18n="card_guzallik_title">💄 Go'zallik Saloni</h1>
+<p data-i18n="card_guzallik_desc">Chiroyli ko'rinish va parvarish sirlari</p>
 </section>
 
 <!-- ===== MAIN CONTENT ===== -->
@@ -222,26 +222,27 @@
 <footer class="footer">
 <div class="footer-container">
 <div>
-<h4>Loyiha haqida</h4>
-<p>Qizlar uchun zamonaviy va raqamli platforma</p>
+<h4 data-i18n="footer_about_title">Loyiha haqida</h4>
+<p data-i18n="footer_about_desc">Qizlar uchun zamonaviy va raqamli platforma</p>
 </div>
 <div>
-<h4>Menyular</h4>
+<h4 data-i18n="footer_menus_title">Menyular</h4>
 <ul>
-<li>Yo'nalishlar</li>
-<li>Maslahatlar</li>
-<li>IT ta'lim</li>
+<li data-i18n="footer_menu_1">Yo'nalishlar</li>
+<li data-i18n="footer_menu_2">Maslahatlar</li>
+<li data-i18n="footer_menu_3">IT ta'lim</li>
 </ul>
 </div>
 <div>
-<h4>Aloqa</h4>
-<p>Email: info@raqamliavlodqizlari.uz</p>
-<p>Tel: +998 90 123 45 67</p>
-<p>© 2025 Raqamli Avlod Qizlari</p>
+<h4 data-i18n="footer_contact_title">Aloqa</h4>
+<p data-i18n="footer_email">Email: info@raqamliavlodqizlari.uz</p>
+<p data-i18n="footer_year">Tel: +998 90 123 45 67</p>
+<p data-i18n="footer_year">© 2025 Raqamli Avlod Qizlari</p>
 </div>
 </div>
 </footer>
 
+<script src="i18n.js"></script>
 <script src="gozallik.js"></script>
 </body>
 </html>

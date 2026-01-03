@@ -233,9 +233,8 @@ function createBookCard(book) {
   const badgeClass = book.category === 'women' ? 'badge-women' : 
                      book.category === 'men' ? 'badge-men' : 'badge-unisex';
   
-  const badgeText = book.category === 'women' ? 'Badiiy' : 
-                    book.category === 'men' ? 'Biznes' : 'Universal';
-  
+  const badgeText = (window.i18n) ? (i18n.t(`kutubxona.category.${book.category}`) || (book.category === 'women' ? 'Badiiy' : book.category === 'men' ? 'Biznes' : 'Universal')) : (book.category === 'women' ? 'Badiiy' : book.category === 'men' ? 'Biznes' : 'Universal');
+
   card.innerHTML = `
     <div class="perfume-image-wrapper">
       <span class="perfume-badge ${badgeClass}">${badgeText}</span>
@@ -243,12 +242,12 @@ function createBookCard(book) {
            onerror="this.src='https://via.placeholder.com/300x400?text=Kitob'">
     </div>
     <div class="perfume-card-content">
-      <div class="perfume-brand">${book.brand}</div>
-      <h3 class="perfume-name">${book.name}</h3>
-      <p class="perfume-description">${book.description}</p>
+      <div class="perfume-brand">${(window.i18n) ? (i18n.t(`kutubxona.${book.id}.brand`) || book.brand) : book.brand}</div>
+      <h3 class="perfume-name">${(window.i18n) ? (i18n.t(`kutubxona.${book.id}.name`) || book.name) : book.name}</h3>
+      <p class="perfume-description">${(window.i18n) ? (i18n.t(`kutubxona.${book.id}.description`) || book.description) : book.description}</p>
       <div class="perfume-footer">
-        <div class="perfume-price">${book.priceUZS}</div>
-        <div class="perfume-volume">${book.size}</div>
+        <div class="perfume-price">${(window.i18n) ? (i18n.t(`kutubxona.${book.id}.priceUZS`) || book.priceUZS) : book.priceUZS}</div>
+        <div class="perfume-volume">${(window.i18n) ? (i18n.t(`kutubxona.${book.id}.size`) || book.size) : book.size}</div>
       </div>
     </div>
   `;
@@ -272,19 +271,25 @@ function showBookDetail(id) {
     return;
   }
   
-  // Ma'lumotlarni to'ldirish
-  document.getElementById('modalName').textContent = book.name;
-  document.getElementById('modalBrand').textContent = book.brand;
-  document.getElementById('modalPrice').textContent = `${book.priceUZS} (${book.price})`;
-  document.getElementById('modalVolume').textContent = `Sahifalar: ${book.size}`;
-  document.getElementById('modalDescription').textContent = book.fullDescription;
-  
+  // Ma'lumotlarni to'ldirish (i18n qo'llab-quvvatlanadi)
+  const modalName = document.getElementById('modalName');
+  const modalBrand = document.getElementById('modalBrand');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalVolume = document.getElementById('modalVolume');
+  const modalDescription = document.getElementById('modalDescription');
+
+  if(modalName) modalName.textContent = (window.i18n) ? (i18n.t(`kutubxona.${book.id}.name`) || book.name) : book.name;
+  if(modalBrand) modalBrand.textContent = (window.i18n) ? (i18n.t(`kutubxona.${book.id}.brand`) || book.brand) : book.brand;
+  if(modalPrice) modalPrice.textContent = (window.i18n) ? ((i18n.t(`kutubxona.${book.id}.priceUZS`) || book.priceUZS) + ' (' + (i18n.t(`kutubxona.${book.id}.price`) || book.price) + ')' ) : `${book.priceUZS} (${book.price})`;
+  if(modalVolume) modalVolume.textContent = (window.i18n) ? ((i18n.t('kutubxona.pagesPrefix') || 'Sahifalar: ') + (i18n.t(`kutubxona.${book.id}.size`) || book.size)) : `Sahifalar: ${book.size}`;
+  if(modalDescription) modalDescription.textContent = (window.i18n) ? (i18n.t(`kutubxona.${book.id}.fullDescription`) || book.fullDescription) : book.fullDescription;
+
   // Kitob ma'lumotlari
-  document.getElementById('modalTopNotes').textContent = book.material;
-  document.getElementById('modalMiddleNotes').textContent = book.color;
-  document.getElementById('modalBaseNotes').textContent = book.season;
-  
-  document.getElementById('modalRecommendation').textContent = book.recommendation;
+  if(document.getElementById('modalTopNotes')) document.getElementById('modalTopNotes').textContent = (window.i18n) ? (i18n.t(`kutubxona.${book.id}.material`) || book.material) : book.material;
+  if(document.getElementById('modalMiddleNotes')) document.getElementById('modalMiddleNotes').textContent = (window.i18n) ? (i18n.t(`kutubxona.${book.id}.color`) || book.color) : book.color;
+  if(document.getElementById('modalBaseNotes')) document.getElementById('modalBaseNotes').textContent = (window.i18n) ? (i18n.t(`kutubxona.${book.id}.season`) || book.season) : book.season;
+
+  if(document.getElementById('modalRecommendation')) document.getElementById('modalRecommendation').textContent = (window.i18n) ? (i18n.t(`kutubxona.${book.id}.recommendation`) || book.recommendation) : book.recommendation;
   
   const modalImage = document.getElementById('modalImage');
   if (modalImage) {
@@ -302,17 +307,18 @@ function showBookDetail(id) {
     
     if (book.category === 'women') {
       categoryBadge.classList.add('badge-women');
-      categoryBadge.textContent = 'Badiiy adabiyot';
+      categoryBadge.textContent = (window.i18n) ? (i18n.t('kutubxona.categoryLabel.women') || 'Badiiy adabiyot') : 'Badiiy adabiyot';
     } else if (book.category === 'men') {
       categoryBadge.classList.add('badge-men');
-      categoryBadge.textContent = 'Biznes kitoblar';
+      categoryBadge.textContent = (window.i18n) ? (i18n.t('kutubxona.categoryLabel.men') || 'Biznes kitoblar') : 'Biznes kitoblar';
     } else {
       categoryBadge.classList.add('badge-unisex');
-      categoryBadge.textContent = 'Universal';
+      categoryBadge.textContent = (window.i18n) ? (i18n.t('kutubxona.categoryLabel.unisex') || 'Universal') : 'Universal';
     }
   }
   
   // Modalni ko'rsatish
+  modal.setAttribute('data-current-id', id);
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
 }
@@ -337,7 +343,8 @@ function filterBooks(category) {
   buttons.forEach(btn => btn.classList.remove('active'));
   
   // Bosilgan tugmaga active qo'shish
-  event.target.classList.add('active');
+  const activeBtn = document.querySelector(`.filter-btn[data-category="${category}"]`);
+  if(activeBtn) activeBtn.classList.add('active');
   
   // Kitoblarni qayta yuklash
   loadBooks();
@@ -370,4 +377,16 @@ document.addEventListener('DOMContentLoaded', function() {
       closeModal();
     }
   });
+
+  // re-render on language change
+  if (window.i18n && typeof i18n.onChange === 'function'){
+    i18n.onChange(() => {
+      loadBooks();
+      const modal = document.getElementById('perfumeModal');
+      if (modal && modal.style.display === 'flex'){
+        const currentId = modal.getAttribute('data-current-id');
+        if(currentId) showBookDetail(parseInt(currentId,10));
+      }
+    });
+  }
 });

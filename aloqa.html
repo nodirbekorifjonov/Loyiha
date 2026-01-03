@@ -13,12 +13,12 @@
 <!-- ===== NAVBAR ===== -->
 <header class="navbar">
 <div class="nav-container">
-<div class="logo">Raqamli Avlod Qizlari</div>
+<div class="logo" data-i18n="logo">Raqamli Avlod Qizlari</div>
 
 <div class="lang-switch">
-<button class="active">UZ</button>
-<button>RU</button>
-<button>EN</button>
+<button data-lang="uz" class="active">UZ</button>
+<button data-lang="ru">RU</button>
+<button data-lang="en">EN</button>
 </div>
 </div>
 </header>
@@ -26,8 +26,8 @@
 
 <!-- ===== CONTACT HERO ===== -->
 <section class="contact-hero">
-<h1>Biz bilan bog'laning</h1>
-<p>Savollaringiz bormi? Biz sizga yordam berishga tayyormiz!</p>
+<h1 data-i18n="card_aloqa_title">Biz bilan bog'laning</h1>
+<p data-i18n="card_aloqa_desc">Savollaringiz bormi? Biz sizga yordam berishga tayyormiz!</p>
 </section>
 
 
@@ -251,6 +251,7 @@ referrerpolicy="no-referrer-when-downgrade">
 </div>
 </footer>
 
+<script src="i18n.js"></script>
 
 <script>
 // FAQ Accordion

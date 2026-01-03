@@ -232,9 +232,10 @@ function createCareerCard(career) {
   
   const badgeClass = career.category === 'women' ? 'badge-women' : 
                      career.category === 'men' ? 'badge-men' : 'badge-unisex';
-  
-  const badgeText = career.category === 'women' ? 'Texnik' : 
-                    career.category === 'men' ? 'Kreativ' : 'Biznes';
+
+  const badgeText = (window.i18n) ? (
+    i18n.t(`kasblar.category.${career.category}`) || (career.category === 'women' ? 'Texnik' : career.category === 'men' ? 'Kreativ' : 'Biznes')
+  ) : (career.category === 'women' ? 'Texnik' : career.category === 'men' ? 'Kreativ' : 'Biznes');
   
   card.innerHTML = `
     <div class="perfume-image-wrapper">
@@ -243,12 +244,12 @@ function createCareerCard(career) {
            onerror="this.src='https://via.placeholder.com/300x400?text=Kasb'">
     </div>
     <div class="perfume-card-content">
-      <div class="perfume-brand">${career.brand}</div>
-      <h3 class="perfume-name">${career.name}</h3>
-      <p class="perfume-description">${career.description}</p>
+      <div class="perfume-brand">${(window.i18n) ? (i18n.t(`kasblar.${career.id}.brand`) || career.brand) : career.brand}</div>
+      <h3 class="perfume-name">${(window.i18n) ? (i18n.t(`kasblar.${career.id}.name`) || career.name) : career.name}</h3>
+      <p class="perfume-description">${(window.i18n) ? (i18n.t(`kasblar.${career.id}.description`) || career.description) : career.description}</p>
       <div class="perfume-footer">
-        <div class="perfume-price">${career.priceUZS}</div>
-        <div class="perfume-volume">${career.size}</div>
+        <div class="perfume-price">${(window.i18n) ? (i18n.t(`kasblar.${career.id}.priceUZS`) || career.priceUZS) : career.priceUZS}</div>
+        <div class="perfume-volume">${(window.i18n) ? (i18n.t(`kasblar.${career.id}.size`) || career.size) : career.size}</div>
       </div>
     </div>
   `;
@@ -272,19 +273,19 @@ function showCareerDetail(id) {
     return;
   }
   
-  // Ma'lumotlarni to'ldirish
-  document.getElementById('modalName').textContent = career.name;
-  document.getElementById('modalBrand').textContent = career.brand;
-  document.getElementById('modalPrice').textContent = `${career.priceUZS} (${career.price})`;
-  document.getElementById('modalVolume').textContent = `O'rganish: ${career.size}`;
-  document.getElementById('modalDescription').textContent = career.fullDescription;
+  // Ma'lumotlarni to'ldirish (i18n qo'llab-quvvatlanadi)
+  document.getElementById('modalName').textContent = (window.i18n) ? (i18n.t(`kasblar.${career.id}.name`) || career.name) : career.name;
+  document.getElementById('modalBrand').textContent = (window.i18n) ? (i18n.t(`kasblar.${career.id}.brand`) || career.brand) : career.brand;
+  document.getElementById('modalPrice').textContent = (window.i18n) ? ( (i18n.t(`kasblar.${career.id}.priceUZS`) || career.priceUZS) + ' (' + (i18n.t(`kasblar.${career.id}.price`) || career.price) + ')' ) : `${career.priceUZS} (${career.price})`;
+  document.getElementById('modalVolume').textContent = (window.i18n) ? ( (i18n.t(`kasblar.${career.id}.size`) || career.size) ? (i18n.t(`kasblar.learnPrefix`) || "O'rganish: ") + (i18n.t(`kasblar.${career.id}.size`) || career.size) : career.size ) : `O'rganish: ${career.size}`;
+  document.getElementById('modalDescription').textContent = (window.i18n) ? (i18n.t(`kasblar.${career.id}.fullDescription`) || career.fullDescription) : career.fullDescription;
   
   // Kasb ma'lumotlari
-  document.getElementById('modalTopNotes').textContent = career.material;
-  document.getElementById('modalMiddleNotes').textContent = career.color;
-  document.getElementById('modalBaseNotes').textContent = career.season;
+  document.getElementById('modalTopNotes').textContent = (window.i18n) ? (i18n.t(`kasblar.${career.id}.material`) || career.material) : career.material;
+  document.getElementById('modalMiddleNotes').textContent = (window.i18n) ? (i18n.t(`kasblar.${career.id}.color`) || career.color) : career.color;
+  document.getElementById('modalBaseNotes').textContent = (window.i18n) ? (i18n.t(`kasblar.${career.id}.season`) || career.season) : career.season;
   
-  document.getElementById('modalRecommendation').textContent = career.recommendation;
+  document.getElementById('modalRecommendation').textContent = (window.i18n) ? (i18n.t(`kasblar.${career.id}.recommendation`) || career.recommendation) : career.recommendation;
   
   const modalImage = document.getElementById('modalImage');
   if (modalImage) {
@@ -302,17 +303,18 @@ function showCareerDetail(id) {
     
     if (career.category === 'women') {
       categoryBadge.classList.add('badge-women');
-      categoryBadge.textContent = 'Texnik kasb';
+      categoryBadge.textContent = (window.i18n) ? (i18n.t('kasblar.categoryLabel.women') || 'Texnik kasb') : 'Texnik kasb';
     } else if (career.category === 'men') {
       categoryBadge.classList.add('badge-men');
-      categoryBadge.textContent = 'Kreativ kasb';
+      categoryBadge.textContent = (window.i18n) ? (i18n.t('kasblar.categoryLabel.men') || 'Kreativ kasb') : 'Kreativ kasb';
     } else {
       categoryBadge.classList.add('badge-unisex');
-      categoryBadge.textContent = 'Biznes kasb';
+      categoryBadge.textContent = (window.i18n) ? (i18n.t('kasblar.categoryLabel.unisex') || 'Biznes kasb') : 'Biznes kasb';
     }
   }
   
   // Modalni ko'rsatish
+  modal.setAttribute('data-current-id', id);
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
 }
@@ -336,8 +338,9 @@ function filterCareers(category) {
   const buttons = document.querySelectorAll('.filter-btn');
   buttons.forEach(btn => btn.classList.remove('active'));
   
-  // Bosilgan tugmaga active qo'shish
-  event.target.classList.add('active');
+  // Bosilgan tugmaga active qo'shish (data-category atributiga qarab)
+  const activeBtn = document.querySelector(`.filter-btn[data-category="${category}"]`);
+  if(activeBtn) activeBtn.classList.add('active');
   
   // Kasblarni qayta yuklash
   loadCareers();
@@ -353,6 +356,19 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Kasblarni yuklash
   loadCareers();
+
+  // re-render when language changes
+  if (window.i18n && typeof i18n.onChange === 'function') {
+    i18n.onChange(() => {
+      loadCareers();
+      // if modal is open, refresh its content
+      const modal = document.getElementById('perfumeModal');
+      if (modal && modal.style.display === 'flex') {
+        const currentId = modal.getAttribute('data-current-id');
+        if (currentId) showCareerDetail(parseInt(currentId, 10));
+      }
+    });
+  }
   
   // Modal tashqarisiga bosilganda yopish
   const modal = document.getElementById('perfumeModal');

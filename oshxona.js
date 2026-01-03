@@ -313,11 +313,12 @@ function loadRecipes() {
     const card = document.createElement('div');
     card.className = 'recipe-card';
     card.onclick = () => showRecipeDetail(recipe.id);
-    
+    // support optional i18n key on recipe objects: e.g. recipe.i18n_name_key
+    const title = (window.i18n && recipe.i18n_name_key) ? (i18n.t(recipe.i18n_name_key) || recipe.name) : recipe.name;
     card.innerHTML = `
-      <img src="${recipe.image}" alt="${recipe.name}" class="recipe-card-image">
+      <img src="${recipe.image}" alt="${title}" class="recipe-card-image">
       <div class="recipe-card-content">
-        <h3 class="recipe-card-title">${recipe.name}</h3>
+        <h3 class="recipe-card-title">${title}</h3>
         <div class="recipe-card-meta">
           <span class="meta-item">⏱️ ${recipe.time}</span>
           <span class="meta-item">👥 ${recipe.servings}</span>
@@ -378,11 +379,14 @@ function loadTips() {
   tips.forEach(tip => {
     const card = document.createElement('div');
     card.className = 'tip-card';
-    
+    // allow i18n keys for tips: tip.i18n_title_key, tip.i18n_content_key
+    const title = (window.i18n && tip.i18n_title_key) ? (i18n.t(tip.i18n_title_key) || tip.title) : tip.title;
+    const content = (window.i18n && tip.i18n_content_key) ? (i18n.t(tip.i18n_content_key) || tip.content) : tip.content;
+
     card.innerHTML = `
       <div class="tip-number">${tip.id}</div>
-      <h3>${tip.title}</h3>
-      <p>${tip.content}</p>
+      <h3>${title}</h3>
+      <p>${content}</p>
     `;
     
     tipsList.appendChild(card);
@@ -418,4 +422,16 @@ function loadVideos() {
 // ===== INITIALIZATION =====
 document.addEventListener('DOMContentLoaded', function() {
   console.log('Kitchen page loaded successfully!');
+  // if i18n is available, re-render sensitive parts when language changes
+  if(window.i18n && typeof window.i18n.onChange === 'function'){
+    i18n.onChange((lang) => {
+      // if the recipes panel is visible, reload it
+      const recipesSection = document.getElementById('recipesSection');
+      if(recipesSection && recipesSection.style.display === 'block') loadRecipes();
+      const tipsSection = document.getElementById('tipsSection');
+      if(tipsSection && tipsSection.style.display === 'block') loadTips();
+      const videosSection = document.getElementById('videosSection');
+      if(videosSection && videosSection.style.display === 'block') loadVideos();
+    });
+  }
 });
