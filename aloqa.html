@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Biz bilan bog'laning - Raqamli avlod qizlari</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="aloqa.css" />
+</head>
+<body>
+
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+<div class="nav-container">
+<div class="logo">Raqamli Avlod Qizlari</div>
+
+<div class="lang-switch">
+<button class="active">UZ</button>
+<button>RU</button>
+<button>EN</button>
+</div>
+</div>
+</header>
+
+
+<!-- ===== CONTACT HERO ===== -->
+<section class="contact-hero">
+<h1>Biz bilan bog'laning</h1>
+<p>Savollaringiz bormi? Biz sizga yordam berishga tayyormiz!</p>
+</section>
+
+
+<!-- ===== CONTACT MAIN ===== -->
+<main class="contact-container">
+
+<!-- Contact Cards -->
+<div class="contact-cards">
+<div class="contact-card">
+<div class="contact-icon">📧</div>
+<h3>Email</h3>
+<p>info@raqamliavlodqizlari.uz</p>
+<p>support@raqamliavlodqizlari.uz</p>
+<a href="mailto:info@raqamliavlodqizlari.uz" class="contact-btn">Email yuborish</a>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon">📱</div>
+<h3>Telefon</h3>
+<p>+998 90 777 77 77</p>
+<p>+998 91 234 56 78</p>
+<a href="tel:+998901234567" class="contact-btn">Qo'ng'iroq qilish</a>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon">📍</div>
+<h3>Manzil</h3>
+<p>Toshkent shahar, Yunusobod tumani</p>
+<p>Amir Temur ko'chasi, 108-uy</p>
+<a href="#map" class="contact-btn">Xaritada ko'rish</a>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon">⏰</div>
+<h3>Ish vaqti</h3>
+<p>Dushanba - Juma: 9:00 - 18:00</p>
+<p>Shanba: 10:00 - 15:00</p>
+<p class="closed">Yakshanba: Dam olish kuni</p>
+</div>
+</div>
+
+
+<!-- Contact Form -->
+<div class="contact-form-section">
+<div class="form-header">
+<h2>Xabar qoldiring</h2>
+<p>Formani to'ldiring va biz tez orada siz bilan bog'lanamiz</p>
+</div>
+
+<form class="contact-form" id="contactForm">
+<div class="form-row">
+<div class="form-group">
+<label for="name">Ismingiz *</label>
+<input type="text" id="name" name="name" placeholder="Ismingizni kiriting" required>
+</div>
+
+<div class="form-group">
+<label for="email">Email *</label>
+<input type="email" id="email" name="email" placeholder="email@example.com" required>
+</div>
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label for="phone">Telefon raqam *</label>
+<input type="tel" id="phone" name="phone" placeholder="+998 907777777" required>
+</div>
+
+<div class="form-group">
+<label for="subject">Mavzu *</label>
+<select id="subject" name="subject" required>
+<option value="">Mavzuni tanlang</option>
+<option value="general">Umumiy savol</option>
+<option value="cooperation">Hamkorlik</option>
+<option value="it">IT ta'lim</option>
+<option value="consultation">Konsultatsiya</option>
+<option value="other">Boshqa</option>
+</select>
+</div>
+</div>
+
+<div class="form-group">
+<label for="message">Xabar *</label>
+<textarea id="message" name="message" rows="6" placeholder="Xabaringizni yozing..." required></textarea>
+</div>
+
+<button type="submit" class="submit-btn">
+<span>Xabar yuborish</span>
+<span class="btn-icon">➤</span>
+</button>
+</form>
+</div>
+
+<!-- Social Networks Section -->
+<section class="community-section">
+  <h2 class="community-title">Ijtimoiy tarmoqlarda</h2>
+  <p class="community-desc">
+    Bizni kuzatib boring va eng so‘nggi yangiliklardan xabardor bo‘ling
+  </p>
+
+  <div class="community-cards">
+
+    <a href="https://t.me/interaktivdars" class="community-card telegram-card">
+      <div class="community-icon">✈️</div>
+      <div class="community-info">
+        <span class="community-name">Telegram</span>
+        <span class="community-count">15K obunachi</span>
+      </div>
+    </a>
+
+    <a href="#" class="community-card youtube-card">
+      <div class="community-icon">▶️</div>
+      <div class="community-info">
+        <span class="community-name">YouTube</span>
+        <span class="community-count">10K obunachi</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+
+<!-- Map Section -->
+<div class="map-section" id="map">
+<h2>Bizning joylashuvimiz</h2>
+<div class="map-container">
+<iframe 
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.5979976688647!2d69.2401453!3d41.3111354!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0cc379e9c3%3A0xa5a9323b4aa5cb98!2sAmir%20Timur%20Street%2C%20Tashkent%2C%20Uzbekistan!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s"
+width="100%" 
+height="450" 
+style="border:0;" 
+allowfullscreen="" 
+loading="lazy" 
+referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+</div>
+
+
+<!-- FAQ Section -->
+<div class="faq-section">
+<h2>Ko'p beriladigan savollar</h2>
+<div class="faq-list">
+<div class="faq-item">
+<div class="faq-question">
+<h3>Kurslar bepulmi yoki pullikmi?</h3>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">
+<p>Ha barchasi bepul</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+<h3>Qanday qilib ro'yxatdan o'tsam bo'ladi?</h3>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">
+<p>Ro'yxatdan o'tish uchun saytimizda "Ro'yxatdan o'tish" tugmasini bosing yoki to'g'ridan-to'g'ri biz bilan bog'laning. Bizning jamoamiz sizga yordam beradi.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+<h3>Darslar qanday formatda bo'ladi?</h3>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">
+<p>Darslar online va offline formatda o'tkaziladi. Siz o'zingizga qulay formatni tanlashingiz mumkin. Online darslar jonli efir va video darslar ko'rinishida bo'ladi.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+<h3>Sertifikat beriladimi?</h3>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">
+<p>Ha, kursni muvaffaqiyatli tugatganingizdan so'ng rasmiy sertifikat beriladi. Bu sertifikat sizning bilimingizni tasdiqlovchi hujjat bo'lib xizmat qiladi.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+<h3>Yoshimga cheklov bormi?</h3>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-answer">
+<p>Yo'q, yoshga cheklov yo'q. Barcha yoshdagi qizlar va ayollar bizning dasturlarimizda ishtirok etishlari mumkin. Har bir yosh guruhi uchun maxsus dasturlar tayyorlanadi.</p>
+</div>
+</div>
+</div>
+</div>
+
+</main>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="footer-container">
+<div>
+<h4>Loyiha haqida</h4>
+<p>Qizlar uchun zamonaviy va raqamli platforma</p>
+</div>
+<div>
+<h4>Menyular</h4>
+<ul>
+<li>Yo'nalishlar</li>
+<li>Maslahatlar</li>
+<li>IT ta'lim</li>
+</ul>
+</div>
+<div>
+<h4>Aloqa</h4>
+<p>Email: info@raqamliavlodqizlari.uz</p>
+<p>Tel: +998 90 123 45 67</p>
+<p>© 2025 Raqamli Avlod Qizlari</p>
+</div>
+</div>
+</footer>
+
+
+<script>
+// FAQ Accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-question').addEventListener('click', () => {
+    const isActive = item.classList.contains('active');
+    
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+    
+    if (!isActive) {
+      item.classList.add('active');
+    }
+  });
+});
+
+// Form Submission
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  // Show success message
+  alert('Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog\'lanamiz.');
+  
+  // Reset form
+  e.target.reset();
+});
+</script>
+
+</body>
+</html>

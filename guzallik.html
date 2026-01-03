@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Go'zallik Saloni - Raqamli avlod qizlari</title>
+<link rel="stylesheet" href="oshxona.css" />
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+<div class="nav-container">
+<a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+<div class="lang-switch">
+<button class="active">UZ</button>
+<button>RU</button>
+<button>EN</button>
+</div>
+</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="kitchen-hero">
+<h1>💄 Go'zallik Saloni</h1>
+<p>Chiroyli ko'rinish va parvarish sirlari</p>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="kitchen-container">
+
+<!-- Category Cards -->
+<div class="category-grid">
+<div class="category-card" onclick="showSection('skincare')">
+<div class="category-icon">✨</div>
+<h3>Teri parvarishi</h3>
+<p>Terini parvarish qilish va saqlash bo'yicha maslahatlar</p>
+<span class="category-arrow">→</span>
+</div>
+
+<div class="category-card" onclick="showSection('makeup')">
+<div class="category-icon">💅</div>
+<h3>Makiyaj sirlari</h3>
+<p>Professional makiyaj texnikalari va uslublari</p>
+<span class="category-arrow">→</span>
+</div>
+
+<div class="category-card" onclick="showSection('haircare')">
+<div class="category-icon">💇</div>
+<h3>Soch parvarishi</h3>
+<p>Sochni parvarish qilish va yangi uslublar</p>
+<span class="category-arrow">→</span>
+</div>
+
+<div class="category-card" onclick="showSection('videos')">
+<div class="category-icon">🎥</div>
+<h3>Video darslar</h3>
+<p>Amaliy video ko'rsatmalar va masterklasslar</p>
+<span class="category-arrow">→</span>
+</div>
+</div>
+
+<!-- SKINCARE SECTION -->
+<div id="skincareSection" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="goBack()">← Orqaga</button>
+<h2>Teri parvarishi</h2>
+</div>
+<div class="recipes-grid" id="skincareList">
+<!-- Skincare routines will be loaded here by JavaScript -->
+</div>
+</div>
+
+<!-- SKINCARE DETAIL -->
+<div id="skincareDetail" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="showSection('skincare')">← Orqaga</button>
+<h2 id="skincareTitle">Teri parvarishi nomi</h2>
+</div>
+<div class="recipe-detail-content">
+<div class="recipe-image">
+<img id="skincareImage" src="" alt="Teri parvarishi rasmi">
+</div>
+<div class="recipe-info">
+<div class="info-badges">
+<span class="badge">⏱️ <span id="skincareTime"></span></span>
+<span class="badge">🌟 <span id="skincareSkinType"></span></span>
+<span class="badge">💰 <span id="skincareCost"></span></span>
+</div>
+<div class="ingredients-section">
+<h3>Kerakli mahsulotlar:</h3>
+<ul id="skincareProductsList"></ul>
+</div>
+<div class="instructions-section">
+<h3>Qo'llash tartibi:</h3>
+<ol id="skincareStepsList"></ol>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MAKEUP SECTION -->
+<div id="makeupSection" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="goBack()">← Orqaga</button>
+<h2>Makiyaj sirlari</h2>
+</div>
+<div class="tips-container" id="makeupList">
+<!-- Makeup tips will be loaded here by JavaScript -->
+</div>
+</div>
+
+<!-- MAKEUP DETAIL -->
+<div id="makeupDetail" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="showSection('makeup')">← Orqaga</button>
+<h2 id="makeupTitle">Makiyaj uslubi</h2>
+</div>
+<div class="recipe-detail-content">
+<div class="recipe-image">
+<img id="makeupImage" src="" alt="Makiyaj rasmi">
+</div>
+<div class="recipe-info">
+<div class="info-badges">
+<span class="badge">⏱️ <span id="makeupTime"></span></span>
+<span class="badge">🎯 <span id="makeupOccasion"></span></span>
+<span class="badge">📊 <span id="makeupLevel"></span></span>
+</div>
+<div class="ingredients-section">
+<h3>Kerakli kosmetika:</h3>
+<ul id="makeupProductsList"></ul>
+</div>
+<div class="instructions-section">
+<h3>Qo'llash bosqichlari:</h3>
+<ol id="makeupStepsList"></ol>
+</div>
+</div>
+</div>
+</div>
+
+<!-- HAIRCARE SECTION -->
+<div id="haircareSection" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="goBack()">← Orqaga</button>
+<h2>Soch parvarishi</h2>
+</div>
+<div class="videos-grid" id="haircareList">
+<!-- Haircare tips will be loaded here by JavaScript -->
+</div>
+</div>
+
+<!-- HAIRCARE DETAIL -->
+<div id="haircareDetail" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="showSection('haircare')">← Orqaga</button>
+<h2 id="haircareTitle">Soch parvarishi</h2>
+</div>
+<div class="recipe-detail-content">
+<div class="recipe-image">
+<img id="haircareImage" src="" alt="Soch parvarishi rasmi">
+</div>
+<div class="recipe-info">
+<div class="info-badges">
+<span class="badge">⏱️ <span id="haircareTime"></span></span>
+<span class="badge">💇 <span id="haircareHairType"></span></span>
+<span class="badge">🎯 <span id="haircarePurpose"></span></span>
+</div>
+<div class="ingredients-section">
+<h3>Kerakli mahsulotlar:</h3>
+<ul id="haircareProductsList"></ul>
+</div>
+<div class="instructions-section">
+<h3>Qo'llash tartibi:</h3>
+<ol id="haircareStepsList"></ol>
+</div>
+</div>
+</div>
+</div>
+
+<!-- VIDEOS SECTION -->
+<div id="videosSection" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="goBack()">← Orqaga</button>
+<h2>Video darslar</h2>
+</div>
+<div class="videos-grid" id="videosList">
+<!-- Videos will be loaded here by JavaScript -->
+</div>
+</div>
+
+<!-- VIDEO DETAIL -->
+<div id="videoDetail" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="showSection('videos')">← Orqaga</button>
+<h2 id="videoTitle">Video dars</h2>
+</div>
+<div class="video-detail-content">
+<div class="video-player">
+<iframe id="videoPlayer" width="100%" height="500" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<div class="video-info">
+<div class="info-badges">
+<span class="badge">⏱️ <span id="videoDuration"></span></span>
+<span class="badge">📊 <span id="videoLevel"></span></span>
+<span class="badge">🎯 <span id="videoCategory"></span></span>
+</div>
+<div class="video-description">
+<h3>Dars haqida:</h3>
+<p id="videoDescription"></p>
+</div>
+<div class="video-topics">
+<h3>O'rganiladigan mavzular:</h3>
+<ul id="videoTopicsList"></ul>
+</div>
+</div>
+</div>
+</div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="footer-container">
+<div>
+<h4>Loyiha haqida</h4>
+<p>Qizlar uchun zamonaviy va raqamli platforma</p>
+</div>
+<div>
+<h4>Menyular</h4>
+<ul>
+<li>Yo'nalishlar</li>
+<li>Maslahatlar</li>
+<li>IT ta'lim</li>
+</ul>
+</div>
+<div>
+<h4>Aloqa</h4>
+<p>Email: info@raqamliavlodqizlari.uz</p>
+<p>Tel: +998 90 123 45 67</p>
+<p>© 2025 Raqamli Avlod Qizlari</p>
+</div>
+</div>
+</footer>
+
+<script src="gozallik.js"></script>
+</body>
+</html>

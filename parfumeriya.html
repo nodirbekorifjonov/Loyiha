@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parfumeriya - Raqamli avlod qizlari</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="parfumeriya.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+<div class="nav-container">
+<a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+<div class="lang-switch">
+<button class="active">UZ</button>
+<button>RU</button>
+<button>EN</button>
+</div>
+</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="perfume-hero">
+<h1>🌸 Parfumeriya</h1>
+<p>Atirlar, hidlar va brendlar olami</p>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="perfume-container">
+
+<!-- Filter Section -->
+<div class="filter-section">
+<h3>Filtrlash</h3>
+<div class="filter-buttons">
+<button class="filter-btn active" onclick="filterPerfumes('all')">Barchasi</button>
+<button class="filter-btn" onclick="filterPerfumes('women')">Ayollar</button>
+<button class="filter-btn" onclick="filterPerfumes('men')">Erkaklar</button>
+<button class="filter-btn" onclick="filterPerfumes('unisex')">Uniseks</button>
+</div>
+</div>
+
+<!-- Perfumes Grid -->
+<div class="perfumes-grid" id="perfumesGrid">
+<!-- Perfumes will be loaded here by JavaScript -->
+</div>
+
+<!-- Perfume Detail Modal -->
+<div id="perfumeModal" class="modal" style="display: none;">
+<div class="modal-content">
+<span class="close-modal" onclick="closeModal()">&times;</span>
+<div class="modal-body">
+<div class="modal-image">
+<img id="modalImage" src="" alt="Parfum rasmi">
+</div>
+<div class="modal-info">
+<h2 id="modalName">Parfum nomi</h2>
+<p class="modal-brand" id="modalBrand">Brend</p>
+<div class="modal-category" id="modalCategory">Kategoriya</div>
+<div class="modal-price" id="modalPrice">Narxi</div>
+<div class="modal-volume" id="modalVolume">Hajmi</div>
+<div class="modal-description">
+<h3>Hid tavsifi</h3>
+<p id="modalDescription">Tavsif</p>
+</div>
+<div class="modal-notes">
+<div class="note-group">
+<h4>🔝 Yuqori notalar</h4>
+<p id="modalTopNotes">-</p>
+</div>
+<div class="note-group">
+<h4>❤️ O'rta notalar</h4>
+<p id="modalMiddleNotes">-</p>
+</div>
+<div class="note-group">
+<h4>🌿 Asosiy notalar</h4>
+<p id="modalBaseNotes">-</p>
+</div>
+</div>
+<div class="modal-recommendation">
+<h4>💡 Tavsiyalar</h4>
+<p id="modalRecommendation">-</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Tips Section -->
+<section class="perfume-tips-section">
+<h2>Parfumeriya bo'yicha foydali maslahatlar</h2>
+<div class="tips-grid">
+<div class="tip-box">
+<div class="tip-icon">💐</div>
+<h3>Parfyumni qanday tanlash kerak</h3>
+<p>Parfyum tanlashda birinchi navbatda o'z didingizga ishoning. Parfyumni bilakning ichki tomoniga va bo'yinning orqa qismiga suring. 30 daqiqa kuting - asosiy hid shundan keyin ochiladi.</p>
+</div>
+
+
+<div class="tip-box">
+<div class="tip-icon">⏰</div>
+<h3>Parfyum qachon va qayerga surish kerak</h3>
+<p>Parfyumni jismning issiq joylariga suring: bilagingiz, bo'yin, quloq orqasi. Bu joylar parfyumning hidini uzoq vaqt davomida saqlab qoladi. Asla kiyimga to'g'ridan-to'g'ri sepmang.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">🌡️</div>
+<h3>Parfyumni qanday saqlash kerak</h3>
+<p>Parfyumni quyosh nuri tushmaydigan, salqin joyda saqlang. Harorat o'zgarishi parfyumning tarkibini buzishi mumkin. Vannaxonada saqlash tavsiya etilmaydi - namlik zararli.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">🎯</div>
+<h3>Har kun uchun va maxsus kunlar</h3>
+<p>Kundalik ishlatish uchun yengil, fresh hidlarni tanlang. Kechki tadbirlar va maxsus holatlar uchun kuchli, o'tkir hidli parfyumlardan foydalaning. Har fasl uchun alohida atir tanlash mumkin.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">💰</div>
+<h3>Original va soxta parfyumni farqlash</h3>
+<p>Original parfyumning qadoqlashi sifatli, matn aniq bosilgan bo'ladi. Shisha og'ir va sifatli. Hid uzoq saqlanadi. Soxta parfyum tez hidini yo'qotadi va teri allergiyasiga sabab bo'lishi mumkin.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">🎨</div>
+<h3>Parfyum layering texnikasi</h3>
+<p>Bir necha parfyumni birgalikda ishlatish orqali o'zingizga xos hid yaratishingiz mumkin. Lekin birinchi marta tajriba qiling - ba'zi hidlar bir-biriga mos kelmaydi. 2-3 ta mos keladigan parfyumdan boshlang.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="footer-container">
+<div>
+<h4>Loyiha haqida</h4>
+<p>Qizlar uchun zamonaviy va raqamli platforma</p>
+</div>
+<div>
+<h4>Menyular</h4>
+<ul>
+<li>Yo'nalishlar</li>
+<li>Maslahatlar</li>
+<li>IT ta'lim</li>
+</ul>
+</div>
+<div>
+<h4>Aloqa</h4>
+<p>Email: info@raqamliavlodqizlari.uz</p>
+<p>Tel: +998 90 123 45 67</p>
+<p>© 2025 Raqamli Avlod Qizlari</p>
+</div>
+</div>
+</footer>
+
+<script src="parfumeriya.js"></script>
+
+</body>
+</html>

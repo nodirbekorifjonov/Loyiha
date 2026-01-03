@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maslahatlar - Raqamli Avlod Qizlari</title>
+<link rel="stylesheet" href="maslahatlar.css" />
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+  <div class="nav-container">
+    <a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+    <div class="lang-switch">
+      <button class="active">UZ</button>
+      <button>RU</button>
+      <button>EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="advice-hero">
+  <h1>💖 Qizlar uchun maslahat</h1>
+  <p>Hayotiy va ruhiy qo‘llab-quvvatlash</p>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="advice-container">
+
+  <!-- Category Cards -->
+  <div class="category-grid">
+    <div class="category-card" onclick="showSection('life')">
+      <div class="category-icon">🌸</div>
+      <h3>Hayotiy maslahatlar</h3>
+      <p>Hayotingizni osonroq va mazmunli qilish bo‘yicha maslahatlar</p>
+      <span class="category-arrow">→</span>
+    </div>
+
+    <div class="category-card" onclick="showSection('mental')">
+      <div class="category-icon">🧘</div>
+      <h3>Ruhiy qo‘llab-quvvatlash</h3>
+      <p>Stress va kayfiyatni boshqarish bo‘yicha maslahatlar</p>
+      <span class="category-arrow">→</span>
+    </div>
+
+    <div class="category-card" onclick="showSection('support')">
+      <div class="category-icon">💌</div>
+      <h3>Hayotiy maslahatlar + Qo‘llab-quvvatlash</h3>
+      <p>Hayot va ruhiy qo‘llab-quvvatlashning kombinatsiyasi</p>
+      <span class="category-arrow">→</span>
+    </div>
+  </div>
+
+  <!-- LIFE SECTION -->
+  <div id="lifeSection" class="content-section" style="display: none;">
+    <div class="section-header">
+      <button class="back-btn" onclick="goBack()">← Orqaga</button>
+      <h2>Hayotiy maslahatlar</h2>
+    </div>
+    <div class="tips-container" id="lifeList">
+      <!-- Life tips will be loaded by JS -->
+    </div>
+  </div>
+
+  <!-- MENTAL SECTION -->
+  <div id="mentalSection" class="content-section" style="display: none;">
+    <div class="section-header">
+      <button class="back-btn" onclick="goBack()">← Orqaga</button>
+      <h2>Ruhiy qo‘llab-quvvatlash</h2>
+    </div>
+    <div class="tips-container" id="mentalList">
+      <!-- Mental tips will be loaded by JS -->
+    </div>
+  </div>
+
+  <!-- SUPPORT SECTION -->
+  <div id="supportSection" class="content-section" style="display: none;">
+    <div class="section-header">
+      <button class="back-btn" onclick="goBack()">← Orqaga</button>
+      <h2>Qo‘llab-quvvatlash</h2>
+    </div>
+    <div class="tips-container" id="supportList">
+      <!-- Support tips will be loaded by JS -->
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-container">
+    <div>
+      <h4>Loyiha haqida</h4>
+      <p>Qizlar uchun zamonaviy va raqamli platforma</p>
+    </div>
+    <div>
+      <h4>Menyular</h4>
+      <ul>
+        <li>Yo'nalishlar</li>
+        <li>Maslahatlar</li>
+        <li>IT ta'lim</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Aloqa</h4>
+      <p>Email: info@raqamliavlodqizlari.uz</p>
+      <p>Tel: +998 90 123 45 67</p>
+      <p>© 2025 Raqamli Avlod Qizlari</p>
+    </div>
+  </div>
+</footer>
+
+<script src="maslahatlar.js"></script>
+</body>
+</html>

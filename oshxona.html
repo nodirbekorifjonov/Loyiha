@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oshxona - Raqamli avlod qizlari</title>
+<link rel="stylesheet" href="oshxona.css" />
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="oshxona.js" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+<div class="nav-container">
+<a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+<div class="lang-switch">
+<button class="active">UZ</button>
+<button>RU</button>
+<button>EN</button>
+</div>
+</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="kitchen-hero">
+<h1>🍳 Oshxona</h1>
+<p>Zamonaviy taomlar va pazandalik sirlari</p>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="kitchen-container">
+
+<!-- Category Cards -->
+<div class="category-grid">
+<div class="category-card" onclick="showSection('recipes')">
+<div class="category-icon">📖</div>
+<h3>Taomlar retseptlari</h3>
+<p>Turli xil mazali taomlar retseptlari</p>
+<span class="category-arrow">→</span>
+</div>
+
+<div class="category-card" onclick="showSection('tips')">
+<div class="category-icon">💡</div>
+<h3>Pazandalik sir va maslahatlar</h3>
+<p>Foydali maslahatlar va professional sirlar</p>
+<span class="category-arrow">→</span>
+</div>
+
+<div class="category-card" onclick="showSection('videos')">
+<div class="category-icon">🎥</div>
+<h3>Video darslar</h3>
+<p>Amaliy video ko'rsatmalar</p>
+<span class="category-arrow">→</span>
+</div>
+</div>
+
+<!-- RECIPES SECTION -->
+<div id="recipesSection" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="goBack()">← Orqaga</button>
+<h2>Taomlar retseptlari</h2>
+</div>
+
+<div class="recipes-grid" id="recipesList">
+<!-- Recipes will be loaded here by JavaScript -->
+</div>
+</div>
+
+<!-- RECIPE DETAIL -->
+<div id="recipeDetail" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="showSection('recipes')">← Orqaga</button>
+<h2 id="recipeTitle">Taom nomi</h2>
+</div>
+
+<div class="recipe-detail-content">
+<div class="recipe-image">
+<img id="recipeImage" src="" alt="Taom rasmi">
+</div>
+
+<div class="recipe-info">
+<div class="info-badges">
+<span class="badge">⏱️ <span id="recipeTime"></span></span>
+<span class="badge">👥 <span id="recipeServings"></span></span>
+<span class="badge">🔥 <span id="recipeDifficulty"></span></span>
+</div>
+
+<div class="ingredients-section">
+<h3>Kerakli mahsulotlar:</h3>
+<ul id="ingredientsList"></ul>
+</div>
+
+<div class="instructions-section">
+<h3>Tayyorlash tartibi:</h3>
+<ol id="instructionsList"></ol>
+</div>
+</div>
+</div>
+</div>
+
+<!-- TIPS SECTION -->
+<div id="tipsSection" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="goBack()">← Orqaga</button>
+<h2>Pazandalik sir va maslahatlar</h2>
+</div>
+
+<div class="tips-container" id="tipsList">
+<!-- Tips will be loaded here by JavaScript -->
+</div>
+</div>
+
+<!-- VIDEOS SECTION -->
+<div id="videosSection" class="content-section" style="display: none;">
+<div class="section-header">
+<button class="back-btn" onclick="goBack()">← Orqaga</button>
+<h2>Video darslar</h2>
+</div>
+
+<div class="videos-grid" id="videosList">
+<!-- Videos will be loaded here by JavaScript -->
+</div>
+</div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="footer-container">
+<div>
+<h4>Loyiha haqida</h4>
+<p>Qizlar uchun zamonaviy va raqamli platforma</p>
+</div>
+<div>
+<h4>Menyular</h4>
+<ul>
+<li>Yo'nalishlar</li>
+<li>Maslahatlar</li>
+<li>IT ta'lim</li>
+</ul>
+</div>
+<div>
+<h4>Aloqa</h4>
+<p>Email: info@raqamliavlodqizlari.uz</p>
+<p>Tel: +998 90 123 45 67</p>
+<p>© 2025 Raqamli Avlod Qizlari</p>
+</div>
+</div>
+</footer>
+
+<script src="oshxona.js"></script>
+
+</body>
+</html>

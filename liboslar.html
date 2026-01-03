@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parfumeriya - Raqamli avlod qizlari</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="parfumeriya.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+<div class="nav-container">
+<a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+<div class="lang-switch">
+<button class="active">UZ</button>
+<button>RU</button>
+<button>EN</button>
+</div>
+</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="perfume-hero">
+<h1>👗 Liboslar</h1>
+<!-- <p>Atirlar, hidlar va brendlar olami</p> -->
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="perfume-container">
+
+<!-- Filter Section -->
+
+<!-- Perfumes Grid -->
+<div class="perfumes-grid" id="perfumesGrid">
+<!-- Perfumes will be loaded here by JavaScript -->
+</div>
+
+<!-- Perfume Detail Modal -->
+<div id="perfumeModal" class="modal" style="display: none;">
+<div class="modal-content">
+<span class="close-modal" onclick="closeModal()">&times;</span>
+<div class="modal-body">
+<div class="modal-image">
+<img id="modalImage" src="" alt="Parfum rasmi">
+</div>
+<div class="modal-info">
+<h2 id="modalName">Parfum nomi</h2>
+<p class="modal-brand" id="modalBrand">Brend</p>
+<div class="modal-category" id="modalCategory">Kategoriya</div>
+<div class="modal-price" id="modalPrice">Narxi</div>
+<div class="modal-volume" id="modalVolume">Hajmi</div>
+<div class="modal-description">
+<h3>Hid tavsifi</h3>
+<p id="modalDescription">Tavsif</p>
+</div>
+<div class="modal-notes">
+<div class="note-group">
+<h4>🔝 Yuqori notalar</h4>
+<p id="modalTopNotes">-</p>
+</div>
+<div class="note-group">
+<h4>❤️ O'rta notalar</h4>
+<p id="modalMiddleNotes">-</p>
+</div>
+<div class="note-group">
+<h4>🌿 Asosiy notalar</h4>
+<p id="modalBaseNotes">-</p>
+</div>
+</div>
+<div class="modal-recommendation">
+<h4>💡 Tavsiyalar</h4>
+<p id="modalRecommendation">-</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="footer-container">
+<div>
+<h4>Loyiha haqida</h4>
+<p>Qizlar uchun zamonaviy va raqamli platforma</p>
+</div>
+<div>
+<h4>Menyular</h4>
+<ul>
+<li>Yo'nalishlar</li>
+<li>Maslahatlar</li>
+<li>IT ta'lim</li>
+</ul>
+</div>
+<div>
+<h4>Aloqa</h4>
+<p>Email: info@raqamliavlodqizlari.uz</p>
+<p>Tel: +998 90 123 45 67</p>
+<p>© 2025 Raqamli Avlod Qizlari</p>
+</div>
+</div>
+</footer>
+
+<script src="liboslar.js"></script>
+
+</body>
+</html>

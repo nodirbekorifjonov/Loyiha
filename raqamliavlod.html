@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raqamli Kasblar - Raqamli avlod qizlari</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="parfumeriya.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+<div class="nav-container">
+<a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+<div class="lang-switch">
+<button class="active">UZ</button>
+<button>RU</button>
+<button>EN</button>
+</div>
+</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="perfume-hero">
+<h1>💻 Raqamli Kasblar</h1>
+<p>Kelajak kasblari - Bugun boshlang!</p>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="perfume-container">
+
+<!-- Filter Section -->
+<div class="filter-section">
+<h3>Filtrlash</h3>
+<div class="filter-buttons">
+<button class="filter-btn active" onclick="filterCareers('all')">Barchasi</button>
+<button class="filter-btn" onclick="filterCareers('women')">Texnik</button>
+<button class="filter-btn" onclick="filterCareers('men')">Kreativ</button>
+<button class="filter-btn" onclick="filterCareers('unisex')">Biznes</button>
+</div>
+</div>
+
+<!-- Careers Grid -->
+<div class="perfumes-grid" id="perfumesGrid">
+<!-- Careers will be loaded here by JavaScript -->
+</div>
+
+<!-- Career Detail Modal -->
+<div id="perfumeModal" class="modal" style="display: none;">
+<div class="modal-content">
+<span class="close-modal" onclick="closeModal()">&times;</span>
+<div class="modal-body">
+<div class="modal-image">
+<img id="modalImage" src="" alt="Kasb rasmi">
+</div>
+<div class="modal-info">
+<h2 id="modalName">Kasb nomi</h2>
+<p class="modal-brand" id="modalBrand">Yo'nalish</p>
+<div class="modal-category" id="modalCategory">Kategoriya</div>
+<div class="modal-price" id="modalPrice">O'rtacha maosh</div>
+<div class="modal-volume" id="modalVolume">O'rganish muddati</div>
+<div class="modal-description">
+<h3>Kasb haqida</h3>
+<p id="modalDescription">Tavsif</p>
+</div>
+<div class="modal-notes">
+<div class="note-group">
+<h4>🎓 Kerakli ko'nikmalar</h4>
+<p id="modalTopNotes">-</p>
+</div>
+<div class="note-group">
+<h4>🛠️ Ishlatiladigan vositalar</h4>
+<p id="modalMiddleNotes">-</p>
+</div>
+<div class="note-group">
+<h4>📈 Karyera imkoniyatlari</h4>
+<p id="modalBaseNotes">-</p>
+</div>
+</div>
+<div class="modal-recommendation">
+<h4>💡 Kimlar uchun mos</h4>
+<p id="modalRecommendation">-</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Tips Section -->
+<section class="perfume-tips-section">
+<h2>Raqamli kasb tanlash bo'yicha foydali maslahatlar</h2>
+<div class="tips-grid">
+<div class="tip-box">
+<div class="tip-icon">🎯</div>
+<h3>O'z qiziqishingizni toping</h3>
+<p>Qaysi soha sizni qiziqtiradi? Texnik masalalarni yechishni yoqtirasizmi yoki kreativ ishlar? Dizayn, dasturlash, marketing - har biri uchun turli xil shaxsiy xususiyatlar kerak.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">📚</div>
+<h3>Bepul resurslardan foydalaning</h3>
+<p>YouTube, Coursera, freeCodeCamp kabi platformalarda bepul kurslar mavjud. Birinchi bosqichni bepul o'rganing, keyin professional kurslarga o'ting. Amaliyot eng muhimi!</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">👥</div>
+<h3>Mentorlik va networking</h3>
+<p>Sohada ishlovchi mutaxassislar bilan tanishing. IT jamoalarida qatnashing - Telegram guruhlar, meetup'lar, konferensiyalar. Tajribali odamlardan o'rganing va savol bering.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">💼</div>
+<h3>Portfolio yarating</h3>
+<p>O'rganayotganingizda loyihalar yarating. GitHub'da kod joylashtiring, dizayn ishlari uchun Behance, videolar uchun YouTube. Portfolio - bu sizning vizit kartangiz.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">🌍</div>
+<h3>Ingliz tilini o'rganing</h3>
+<p>IT sohasida ingliz tili juda muhim. Ko'pgina resurslar, hujjatlar va ish imkoniyatlari ingliz tilida. Har kuni ozgina ingliz o'qish va eshitishga vaqt ajrating.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">⏱️</div>
+<h3>Sabr-toqat va doimiy o'rganish</h3>
+<p>Birinchi oy qiyin bo'lishi mumkin, lekin taslim bo'lmang! Har kuni ozgina o'rganing - 1-2 soat kifoya. Texnologiya tez o'zgaradi, shuning uchun doimiy o'rganishga tayyor bo'ling.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="footer-container">
+<div>
+<h4>Loyiha haqida</h4>
+<p>Qizlar uchun zamonaviy va raqamli platforma</p>
+</div>
+<div>
+<h4>Menyular</h4>
+<ul>
+<li>Yo'nalishlar</li>
+<li>Maslahatlar</li>
+<li>IT ta'lim</li>
+</ul>
+</div>
+<div>
+<h4>Aloqa</h4>
+<p>Email: info@raqamliavlodqizlari.uz</p>
+<p>Tel: +998 90 123 45 67</p>
+<p>© 2025 Raqamli Avlod Qizlari</p>
+</div>
+</div>
+</footer>
+
+<script src="kasblar.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mavsumiy Moda - Raqamli avlod qizlari</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="parfumeriya.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+<div class="nav-container">
+<a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+<div class="lang-switch">
+<button class="active">UZ</button>
+<button>RU</button>
+<button>EN</button>
+</div>
+</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="perfume-hero">
+<h1>👗 Mavsumiy Moda</h1>
+<p>Eng so'nggi moda tendensiyalari va uslublari</p>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="perfume-container">
+
+<!-- Filter Section -->
+<div class="filter-section">
+<h3>Mavsumlar bo'yicha</h3>
+<div class="filter-buttons">
+<button class="filter-btn active" onclick="filterFashion('all')">Barchasi</button>
+<button class="filter-btn" onclick="filterFashion('spring')">🌸 Bahor</button>
+<button class="filter-btn" onclick="filterFashion('summer')">☀️ Yoz</button>
+<button class="filter-btn" onclick="filterFashion('autumn')">🍂 Kuz</button>
+<button class="filter-btn" onclick="filterFashion('winter')">❄️ Qish</button>
+</div>
+</div>
+
+<!-- Fashion Grid -->
+<div class="perfumes-grid" id="perfumesGrid">
+<!-- Fashion trends will be loaded here by JavaScript -->
+</div>
+
+<!-- Fashion Detail Modal -->
+<div id="perfumeModal" class="modal" style="display: none;">
+<div class="modal-content">
+<span class="close-modal" onclick="closeModal()">&times;</span>
+<div class="modal-body">
+<div class="modal-image">
+<img id="modalImage" src="" alt="Moda rasmi">
+</div>
+<div class="modal-info">
+<h2 id="modalName">Moda uslubi</h2>
+<p class="modal-brand" id="modalBrand">Mavsum</p>
+<div class="modal-category" id="modalCategory">Kategoriya</div>
+<div class="modal-price" id="modalPrice">Narx oralig'i</div>
+<div class="modal-volume" id="modalVolume">Uslub turi</div>
+<div class="modal-description">
+<h3>Uslub haqida</h3>
+<p id="modalDescription">Tavsif</p>
+</div>
+<div class="modal-notes">
+<div class="note-group">
+<h4>👗 Asosiy kiyimlar</h4>
+<p id="modalTopNotes">-</p>
+</div>
+<div class="note-group">
+<h4>🎨 Ranglar palitras</h4>
+<p id="modalMiddleNotes">-</p>
+</div>
+<div class="note-group">
+<h4>👠 Aksessuarlar</h4>
+<p id="modalBaseNotes">-</p>
+</div>
+</div>
+<div class="modal-recommendation">
+<h4>💡 Kiyinish bo'yicha tavsiyalar</h4>
+<p id="modalRecommendation">-</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Tips Section -->
+<section class="perfume-tips-section">
+<h2>Moda bo'yicha foydali maslahatlar</h2>
+<div class="tips-grid">
+<div class="tip-box">
+<div class="tip-icon">👗</div>
+<h3>O'z uslubingizni toping</h3>
+<p>Moda tendensiyalarini kuzatish yaxshi, lekin o'z shaxsiy uslubingiz muhimroq. Qanday kiyimda o'zingizni qulay va ishonchli his qilishingizni aniqlang. Turli uslublarni sinab ko'ring va o'zingizga mos keladiganni tanlang.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">🎨</div>
+<h3>Ranglarni to'g'ri birlashtirish</h3>
+<p>Rang doirasi qoidalarini o'rganing. Klassik kombinatsiyalar: qora-oq, ko'k-jigarrang, kulrang-pushti. Yashil ranglar sariq bilan, ko'k ranglar qizil bilan yaxshi uyg'unlashadi. Bir kiyimda 3 tadan ko'p rang ishlatmang.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">💰</div>
+<h3>Capsule wardrobe yarating</h3>
+<p>15-20 ta asosiy kiyimdan iborat capsule garderob yarating. Sifatli, klassik narsalarni tanlang: oq ko'ylak, qora jinsi, klassik palto. Bu kiyimlar bir-biriga mos kelishi va har xil kombinatsiyalar yaratish imkonini berishi kerak.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">🔄</div>
+<h3>Ikkinchi qo'l kiyimlarni sinab ko'ring</h3>
+<p>Vintage va second-hand do'konlarida noyob va arzon narsalar topish mumkin. Bu ekologik jihatdan mas'uliyatli va iqtisodiy tanlov. Brendli kiyimlarni ancha arzonroq narxlarda sotib olish imkoniyati.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">👠</div>
+<h3>Aksessuarlar muhim</h3>
+<p>To'g'ri tanlangan aksessuarlar oddiy kiyimni ham ajoyib ko'rinishga keltiradi. Soat, sumka, kamar, zargari buyumlari - bularning har biri sizning uslubingizni to'ldiradi. Lekin ortiqcha yuklamang - kamroq ko'proq demakdir.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">📏</div>
+<h3>O'lchamni to'g'ri tanlang</h3>
+<p>Trenddagi kiyim sizga mos kelmasa, uni sotib olmang. O'z tana shaklingizga mos keladigan kiyimlarni tanlang. Kerak bo'lsa, tikuvchiga olib borib, o'lchamga moslashtirib olishingiz mumkin. To'g'ri o'lcham - qulay va chiroyli ko'rinishning kaliti.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="footer-container">
+<div>
+<h4>Loyiha haqida</h4>
+<p>Qizlar uchun zamonaviy va raqamli platforma</p>
+</div>
+<div>
+<h4>Menyular</h4>
+<ul>
+<li>Yo'nalishlar</li>
+<li>Maslahatlar</li>
+<li>IT ta'lim</li>
+</ul>
+</div>
+<div>
+<h4>Aloqa</h4>
+<p>Email: info@raqamliavlodqizlari.uz</p>
+<p>Tel: +998 90 123 45 67</p>
+<p>© 2025 Raqamli Avlod Qizlari</p>
+</div>
+</div>
+</footer>
+
+<script src="moda.js"></script>
+
+</body>
+</html>

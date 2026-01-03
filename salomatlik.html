@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salomatlik & Psixologiya - Raqamli avlod qizlari</title>
+  <link rel="stylesheet" href="oshxona.css" /> <!-- CSS ni moslashtirishingiz mumkin -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+      <div class="lang-switch">
+        <button class="active">UZ</button>
+        <button>RU</button>
+        <button>EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="kitchen-hero">
+    <h1>🧘‍♀️ Salomatlik & Psixologiya</h1>
+    <p>Ruhiy va jismoniy sog‘lomlik bo‘yicha maslahatlar</p>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="kitchen-container">
+    <!-- Category Cards -->
+    <div class="category-grid">
+      <div class="category-card" onclick="showSection('tips')">
+        <div class="category-icon">💪</div>
+        <h3>Jismoniy salomatlik maslahatlari</h3>
+        <p>Sport, ovqatlanish va kunlik odatlar</p>
+        <span class="category-arrow">→</span>
+      </div>
+      <div class="category-card" onclick="showSection('psychology')">
+        <div class="category-icon">🧠</div>
+        <h3>Ruhiy salomatlik va psixologiya</h3>
+        <p>Stress, meditatsiya va ijobiy fikrlash</p>
+        <span class="category-arrow">→</span>
+      </div>
+      <div class="category-card" onclick="showSection('articles')">
+        <div class="category-icon">📖</div>
+        <h3>Foydali maqolalar</h3>
+        <p>Ilmiy asoslangan maslahatlar va tadqiqotlar</p>
+        <span class="category-arrow">→</span>
+      </div>
+    </div>
+
+    <!-- JISMONIY SALOMATLIK SECTION -->
+    <div id="tipsSection" class="content-section" style="display: none;">
+      <div class="section-header">
+        <button class="back-btn" onclick="goBack()">← Orqaga</button>
+        <h2>Jismoniy salomatlik maslahatlari</h2>
+      </div>
+      <div class="recipes-grid" id="tipsList">
+        <!-- Maslahat kartalari JS orqali yuklanadi -->
+      </div>
+    </div>
+
+    <!-- TIP DETAIL -->
+    <div id="recipeDetail" class="content-section" style="display: none;">
+      <div class="section-header">
+        <button class="back-btn" onclick="showSection('tips')">← Orqaga</button>
+        <h2 id="recipeTitle">Maslahat nomi</h2>
+      </div>
+      <div class="recipe-detail-content">
+        <div class="recipe-image">
+          <img id="recipeImage" src="" alt="Maslahat rasmi">
+        </div>
+        <div class="recipe-info">
+          <div class="info-badges">
+            <span class="badge">⏱️ <span id="recipeTime"></span></span>
+            <span class="badge">🔥 <span id="recipeDifficulty"></span></span>
+          </div>
+          <div class="instructions-section">
+            <h3>Tavsif:</h3>
+            <p id="tipDescription"></p>
+          </div>
+          <div class="ingredients-section">
+            <h3>Foydalari:</h3>
+            <ul id="ingredientsList"></ul>
+          </div>
+          <div class="instructions-section">
+            <h3>Qanday amalga oshirish:</h3>
+            <ol id="instructionsList"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUHIY SALOMATLIK SECTION -->
+    <div id="psychologySection" class="content-section" style="display: none;">
+      <div class="section-header">
+        <button class="back-btn" onclick="goBack()">← Orqaga</button>
+        <h2>Ruhiy salomatlik va psixologiya</h2>
+      </div>
+      <div class="recipes-grid" id="psychologyList">
+        <!-- Kartalar JS orqali yuklanadi -->
+      </div>
+    </div>
+
+    <!-- MAQOLALAR SECTION (ikkalasini birlashtirib, detail bir xil) -->
+    <div id="articlesSection" class="content-section" style="display: none;">
+      <div class="section-header">
+        <button class="back-btn" onclick="goBack()">← Orqaga</button>
+        <h2>Foydali maqolalar</h2>
+      </div>
+      <div class="recipes-grid" id="articlesList">
+        <!-- Maqolalar kartalari -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <h4>Loyiha haqida</h4>
+        <p>Qizlar uchun zamonaviy va raqamli platforma</p>
+      </div>
+      <div>
+        <h4>Menyular</h4>
+        <ul>
+          <li>Yo'nalishlar</li>
+          <li>Maslahatlar</li>
+          <li>IT ta'lim</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Aloqa</h4>
+        <p>Email: info@raqamliavlodqizlari.uz</p>
+        <p>Tel: +998 90 123 45 67</p>
+        <p>© 2025 Raqamli Avlod Qizlari</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="salomatlik.js"></script> <!-- Yangi JS fayl nomini o'zgartirdim -->
+</body>
+</html>

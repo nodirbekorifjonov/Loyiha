@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kutubxona - Raqamli avlod qizlari</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="parfumeriya.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+<div class="nav-container">
+<a href="/"><div class="logo">Raqamli Avlod Qizlari</div></a>
+<div class="lang-switch">
+<button class="active">UZ</button>
+<button>RU</button>
+<button>EN</button>
+</div>
+</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="perfume-hero">
+<h1>📚 Kutubxona</h1>
+<p>Kitoblar olami</p>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="perfume-container">
+
+<!-- Filter Section -->
+<div class="filter-section">
+<h3>Filtrlash</h3>
+<div class="filter-buttons">
+<button class="filter-btn active" onclick="filterBooks('all')">Barchasi</button>
+<button class="filter-btn" onclick="filterBooks('women')">Badiiy</button>
+<button class="filter-btn" onclick="filterBooks('men')">Biznes</button>
+<button class="filter-btn" onclick="filterBooks('unisex')">Universal</button>
+</div>
+</div>
+
+<!-- Books Grid -->
+<div class="perfumes-grid" id="perfumesGrid">
+<!-- Books will be loaded here by JavaScript -->
+</div>
+
+<!-- Book Detail Modal -->
+<div id="perfumeModal" class="modal" style="display: none;">
+<div class="modal-content">
+<span class="close-modal" onclick="closeModal()">&times;</span>
+<div class="modal-body">
+<div class="modal-image">
+<img id="modalImage" src="" alt="Kitob rasmi">
+</div>
+<div class="modal-info">
+<h2 id="modalName">Kitob nomi</h2>
+<p class="modal-brand" id="modalBrand">Muallif</p>
+<div class="modal-category" id="modalCategory">Kategoriya</div>
+<div class="modal-price" id="modalPrice">Narxi</div>
+<div class="modal-volume" id="modalVolume">Sahifalar</div>
+<div class="modal-description">
+<h3>Kitob haqida</h3>
+<p id="modalDescription">Tavsif</p>
+</div>
+<div class="modal-notes">
+<div class="note-group">
+<h4>📚 Janr</h4>
+<p id="modalTopNotes">-</p>
+</div>
+<div class="note-group">
+<h4>🌐 Til</h4>
+<p id="modalMiddleNotes">-</p>
+</div>
+<div class="note-group">
+<h4>📅 Nashr yili</h4>
+<p id="modalBaseNotes">-</p>
+</div>
+</div>
+<div class="modal-recommendation">
+<h4>💡 Kimlar uchun mos</h4>
+<p id="modalRecommendation">-</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Tips Section -->
+<section class="perfume-tips-section">
+<h2>Kitob o'qish bo'yicha foydali maslahatlar</h2>
+<div class="tips-grid">
+<div class="tip-box">
+<div class="tip-icon">📖</div>
+<h3>Kitobni qanday tanlash kerak</h3>
+<p>O'zingizga qiziqarli mavzuni tanlang. Kitob haqida sharh va tavsiyalarni o'qing. Birinchi sahifalarni sinab ko'ring - agar qiziqtirsa, davom eting. Har kimning o'z kitob didi bor.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">⏰</div>
+<h3>Qachon va qayerda o'qish kerak</h3>
+<p>Kundalik o'qish uchun ma'lum vaqt ajrating - ertalab yoki kechqurun 20-30 daqiqa kifoya. Sokin, yaxshi yoritilgan joyni tanlang. Telefon va boshqa chalg'ituvchi narsalarni yoqing.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">📝</div>
+<h3>O'qish samaradorligini oshirish</h3>
+<p>Muhim fikrlarni yozib boring. Kitobdagi qiziq so'zlar va iboralarni belgilab qo'ying. O'qiganingiz haqida o'ylab ko'ring va boshqalar bilan muhokama qiling.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">🎯</div>
+<h3>Yillik o'qish maqsadi qo'ying</h3>
+<p>Yilda nechta kitob o'qishni rejalashtiring. Kichik maqsadlardan boshlang - yiliga 12 kitob (oyiga 1 ta) yaxshi boshlanish. Har bir o'qigan kitobingizni ro'yxatga oling.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">💡</div>
+<h3>Turli janrlarni sinab ko'ring</h3>
+<p>Faqat bitta janrda qolmang. Badiiy adabiyot, biznes, tarix, falsafa - har xil kitoblarni o'qing. Bu sizning dunyoqarashingizni kengaytiradi va yangi qiziqishlar kashf etasiz.</p>
+</div>
+
+<div class="tip-box">
+<div class="tip-icon">👥</div>
+<h3>Kitob klubi yarating</h3>
+<p>Do'stlar yoki oila a'zolari bilan kitob klubi tashkil eting. Bir xil kitobni o'qib, keyin muhokama qiling. Bu kitobni chuqurroq tushunishga va yangi fikrlar olishga yordam beradi.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="footer-container">
+<div>
+<h4>Loyiha haqida</h4>
+<p>Qizlar uchun zamonaviy va raqamli platforma</p>
+</div>
+<div>
+<h4>Menyular</h4>
+<ul>
+<li>Yo'nalishlar</li>
+<li>Maslahatlar</li>
+<li>IT ta'lim</li>
+</ul>
+</div>
+<div>
+<h4>Aloqa</h4>
+<p>Email: info@raqamliavlodqizlari.uz</p>
+<p>Tel: +998 90 123 45 67</p>
+<p>© 2025 Raqamli Avlod Qizlari</p>
+</div>
+</div>
+</footer>
+
+<script src="kutubxona.js"></script>
+
+</body>
+</html>
